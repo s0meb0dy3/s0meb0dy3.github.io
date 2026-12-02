@@ -613,6 +613,7 @@ nav a:hover, .back-link:hover { color:var(--accent); }
   filter:grayscale(1);
   background:var(--line);
 }
+.portrait-frame img[data-person="jobs"] { object-position:center; }
 .daily-portrait .portrait-frame,.daily-portrait img { width:300px; height:350px; }
 .quote-controls {
   grid-column:1 / -1;
