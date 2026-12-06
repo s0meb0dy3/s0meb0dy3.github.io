@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import mermaid from 'astro-mermaid';
 
 export default defineConfig({
   output: 'static',
@@ -6,4 +7,10 @@ export default defineConfig({
   devToolbar: { enabled: false },
   base: process.env.BASE_PATH || '/',
   markdown: { shikiConfig: { theme: 'github-dark' } },
+  integrations: [
+    mermaid({
+      theme: 'neutral',
+      autoTheme: true,
+    }),
+  ],
 });
