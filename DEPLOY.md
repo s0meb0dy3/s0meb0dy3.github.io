@@ -26,28 +26,31 @@
 
 推送后 GitHub Pages 自动构建发布（Actions 跑 `npm test` + 部署，约 1 分钟），无需其他操作。
 
-## 服务器更新（nginx 那份）
+## 一键发布（推荐）
 
-ssh 到服务器后：
+本地改完后，一条命令完成全部流程：
+
+```sh
+npm run deploy                      # 默认提交信息（含时间）
+npm run deploy "新文章：xxx"         # 自定义提交信息
+```
+
+它会依次做：本地 `npm test` 校验（失败即中止，不会发布坏版本）→ `git commit` → `git push` → ssh 到服务器 `git pull && npm ci && npm run build` → 验证 `https://peteryao.cn/` 返回 200。脚本在 `scripts/deploy.sh`，依赖本地已配置的 `ssh bot` 别名。
+
+> 注意：只要 `package.json` 的依赖有变化（比如新增了某个插件），脚本里的 `npm ci` 会在服务器上按 `package-lock.json` 精确重装，无需手动处理。nginx 配置不需要改动，除非改了站点结构或端口。
+
+## 手动更新（服务器，nginx 那份）
+
+万一不在本地、或想手动操作，ssh 到服务器后：
 
 ```sh
 cd ~/s0meb0dy3.github.io
 git pull
+npm ci          # 依赖有变化时必跑；纯文章改动可省略，改用 npm run build
 npm run build
 ```
 
 完成。nginx 直接指向项目内的 `dist/`，构建完即刻生效，无需 reload nginx。
-
-可存成 `~/update-blog.sh` 一键执行（首次需 `chmod +x ~/update-blog.sh`）：
-
-```sh
-#!/bin/sh
-set -e
-cd ~/s0meb0dy3.github.io
-git pull
-npm run build
-echo "博客已更新 $(date)"
-```
 
 ## 媒体文件（视频 / 大图）
 

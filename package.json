@@ -6,7 +6,8 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0",
-    "test": "npm run build && node --experimental-strip-types scripts/check.mjs"
+    "test": "npm run build && node --experimental-strip-types scripts/check.mjs",
+    "deploy": "sh scripts/deploy.sh"
   },
   "dependencies": {
     "astro": "^7.3.1",
